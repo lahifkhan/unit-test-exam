@@ -1,12 +1,12 @@
 function checkPayment(amount) {
-  if (!amount) {
+  if (!amount || typeof amount != "number") {
     return {
       success: false,
       message: "Invalid amount",
     };
   }
 
-  if (amount > 100) {
+  if (amount >= 100) {
     return {
       success: true,
       message: "Payment accepted",
